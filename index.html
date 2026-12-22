@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C&R Studio</title>
+<meta name="description" content="C&R Studio — 兩個人做的小工具。OD Sync：用你自己的 Google Drive / OneDrive 同步 Obsidian 筆記庫。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07030d; --ink:#fdf4ff; --muted:#c9b8dd;
+  --pink:#ff2e9a; --magenta:#e935c1; --violet:#9945ff; --teal:#14f1c5;
+  --glass:rgba(255,255,255,.045); --line:rgba(255,255,255,.11);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",sans-serif;overflow-x:hidden;line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+::selection{background:var(--pink);color:#fff}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.aurora::before,.aurora::after{content:"";position:absolute;border-radius:50%;filter:blur(110px);opacity:.55}
+.aurora::before{width:62vw;height:62vw;top:-24vw;right:-16vw;background:radial-gradient(circle at 35% 35%,#ff2e9a,#9945ff 62%,transparent 72%)}
+.aurora::after{width:52vw;height:52vw;bottom:-26vw;left:-14vw;background:radial-gradient(circle at 60% 40%,#e935c1,#14f1c5 78%,transparent 74%);opacity:.34}
+.grid{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;width:100%}
+nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.14em;font-size:1.02rem}
+.logo .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--pink),var(--violet) 58%,var(--teal));box-shadow:0 0 26px rgba(255,46,154,.65);display:grid;place-items:center;color:#fff;font-size:.8rem;letter-spacing:0}
+.hero{padding:84px 0 56px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);font-size:.86rem;color:var(--muted)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+h1{font-size:clamp(2.7rem,7.2vw,5.1rem);line-height:1.12;font-weight:900;margin:30px 0 22px;font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+.grad{background:linear-gradient(92deg,#ff2e9a 4%,#e935c1 34%,#9945ff 66%,#14f1c5 104%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.12rem;max-width:640px;margin:0 auto}
+.products{padding:24px 0 90px}
+.products h2{font-size:1rem;letter-spacing:.22em;color:var(--muted);text-align:center;margin-bottom:30px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:820px;margin:0 auto}
+.card{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(14px);padding:34px 32px;transition:transform .25s,border-color .25s,box-shadow .25s}
+a.card:hover{transform:translateY(-4px);border-color:rgba(255,46,154,.55);box-shadow:0 18px 50px rgba(255,46,154,.22)}
+.card .tag{display:inline-block;font-size:.78rem;letter-spacing:.16em;color:var(--teal);border:1px solid rgba(20,241,197,.4);border-radius:999px;padding:3px 12px;margin-bottom:18px}
+.card.soon .tag{color:var(--muted);border-color:var(--line)}
+.card h3{font-size:1.7rem;font-weight:900;margin-bottom:10px;font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+.card p{color:var(--muted);font-size:.98rem}
+.card .go{margin-top:22px;color:var(--pink);font-weight:700;font-size:.95rem}
+.card.soon{opacity:.62}
+footer{margin-top:auto;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.88rem;text-align:center}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="grid"></div>
+<div class="wrap">
+  <nav>
+    <div class="logo"><span class="mark">C&amp;R</span> C&amp;R STUDIO</div>
+  </nav>
+  <section class="hero">
+    <span class="badge"><i></i>兩個人做的小工具</span>
+    <h1>C&amp;R <span class="grad">Studio</span></h1>
+    <p>我們做自己也想用的軟體：簡單、直接，資料留在你自己的雲端。</p>
+  </section>
+  <section class="products">
+    <h2>產品</h2>
+    <div class="cards">
+      <a class="card" href="https://odsync.cnrstudio.cc">
+        <span class="tag">OBSIDIAN 外掛</span>
+        <h3>OD Sync</h3>
+        <p>用你自己的 Google Drive / OneDrive，把 Obsidian 筆記庫同步到每一台裝置。不用第三方伺服器，按登入就開始。</p>
+        <div class="go">前往產品頁 →</div>
+      </a>
+      <div class="card soon">
+        <span class="tag">準備中</span>
+        <h3>更多產品</h3>
+        <p>下一個工具還在路上，做好了會出現在這裡。</p>
+      </div>
+    </div>
+  </section>
+</div>
+<footer>
+  <div class="wrap">© C&amp;R Studio · <a href="https://odsync.cnrstudio.cc/privacy.html">隱私政策</a> · <a href="https://odsync.cnrstudio.cc/terms.html">使用條款</a></div>
+</footer>
+</body>
+</html>
